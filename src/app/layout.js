@@ -1,5 +1,4 @@
 import { Inter, Space_Grotesk, Poppins } from "next/font/google";
-import Script from "next/script";
 import "./globals.css";
 import Background from "@/components/Background";
 
@@ -68,15 +67,6 @@ export default function RootLayout({ children }) {
 
         {/* Main Content */}
         <main className="relative z-10">{children}</main>
-
-        {/* Google AdSense */}
-        <Script
-          id="google-adsense"
-          async
-          strategy="afterInteractive"
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5511490636642140"
-          crossOrigin="anonymous"
-        />
       </body>
     </html>
   );
