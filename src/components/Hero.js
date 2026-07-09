@@ -124,7 +124,7 @@ const Hero = () => {
                 <span className="cta-badge" aria-hidden="true">New</span>
               </a>
               <a
-                href="/resume.pdf"
+                href="/RajibBikramShah.pdf"
                 download
                 className="cta-button cta-button-secondary"
                 aria-label="Download my resume"

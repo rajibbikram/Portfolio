@@ -3,7 +3,7 @@ import Script from 'next/script';
 import './globals.css';
 import Background from '@/components/Background';
 
-// Load Inter font with multiple weights and styles
+// Load Inter font
 const inter = Inter({
   subsets: ['latin'],
   display: 'swap',
@@ -27,7 +27,8 @@ const poppins = Poppins({
 
 export const metadata = {
   title: 'Rajib Bikram Shah - Portfolio',
-  description: 'Professional portfolio of Rajib Bikram Shah - Web Developer & Designer',
+  description:
+    'Professional portfolio of Rajib Bikram Shah - Web Developer & Designer',
   icons: {
     icon: '/image/profile.jpg',
     shortcut: '/favicon.png',
@@ -57,19 +58,24 @@ export default function RootLayout({ children }) {
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <meta name="google-adsense-account" content="ca-pub-5511490636642140"
+        <meta
+          name="google-adsense-account"
+          content="ca-pub-5511490636642140"
+        />
+
+        {/* Google AdSense Verification */}
+        <Script
+          id="google-adsense"
+          async
+          strategy="afterInteractive"
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5511490636642140"
+          crossOrigin="anonymous"
         />
       </head>
+
       <body className="antialiased">
         <Background />
         {children}
-
-        <Script
-          async
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5511490636642140"
-          crossOrigin="anonymous"
-          strategy="afterInteractive"
-        />
       </body>
     </html>
   );
