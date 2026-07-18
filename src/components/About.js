@@ -1,37 +1,91 @@
 'use client';
+
 import { useState } from 'react';
 import Image from "next/image";
 import Profile from "../../public/image/profile.jpg";
+
 import { motion, AnimatePresence } from 'framer-motion';
-import { FaReact, FaNodeJs, FaDatabase, FaCode, FaCertificate, FaExternalLinkAlt, FaTimes, FaTrophy, FaMedal } from 'react-icons/fa';
-import { SiNextdotjs, SiTailwindcss, SiJavascript, SiHtml5, SiCss3, SiGit } from 'react-icons/si';
+
+import {
+    FaReact,
+    FaNodeJs,
+    FaDatabase,
+    FaCode,
+    FaCertificate,
+    FaExternalLinkAlt,
+    FaTimes,
+    FaTrophy,
+    FaMedal,
+    FaCss3Alt
+} from 'react-icons/fa';
+
+import {
+    SiNextdotjs,
+    SiTailwindcss,
+    SiJavascript,
+    SiHtml5,
+    SiGit
+} from 'react-icons/si';
+
 
 const About = () => {
+
     const [selectedCertificate, setSelectedCertificate] = useState(null);
-    
-    // Debug function to log certificate clicks
+
+
     const handleCertificateClick = (cert, e) => {
-        console.log('Button clicked!', { cert, event: e });
         e.preventDefault();
         e.stopPropagation();
-        console.log('Setting selected certificate:', cert.title);
         setSelectedCertificate(cert);
-        console.log('Selected certificate after set:', cert);
     };
 
+
+    // Skills
     const skills = [
-        { name: 'React.js', icon: <FaReact className="skill-icon" /> },
-        { name: 'Next.js', icon: <SiNextdotjs className="skill-icon" /> },
-        { name: 'JavaScript', icon: <SiJavascript className="skill-icon" /> },
-        { name: 'HTML5', icon: <SiHtml5 className="skill-icon" /> },
-        { name: 'CSS3', icon: <SiCss3 className="skill-icon" /> },
-        { name: 'Tailwind CSS', icon: <SiTailwindcss className="skill-icon" /> },
-        { name: 'Node.js', icon: <FaNodeJs className="skill-icon" /> },
-        { name: 'Git', icon: <SiGit className="skill-icon" /> },
-        { name: 'Responsive Design', icon: <FaCode className="skill-icon" /> },
-        { name: 'MongoDB', icon: <FaDatabase className="skill-icon" /> }
+        {
+            name: 'React.js',
+            icon: <FaReact className="skill-icon" />
+        },
+        {
+            name: 'Next.js',
+            icon: <SiNextdotjs className="skill-icon" />
+        },
+        {
+            name: 'JavaScript',
+            icon: <SiJavascript className="skill-icon" />
+        },
+        {
+            name: 'HTML5',
+            icon: <SiHtml5 className="skill-icon" />
+        },
+        {
+            name: 'CSS3',
+            icon: <FaCss3Alt className="skill-icon" />
+        },
+        {
+            name: 'Tailwind CSS',
+            icon: <SiTailwindcss className="skill-icon" />
+        },
+        {
+            name: 'Node.js',
+            icon: <FaNodeJs className="skill-icon" />
+        },
+        {
+            name: 'Git',
+            icon: <SiGit className="skill-icon" />
+        },
+        {
+            name: 'Responsive Design',
+            icon: <FaCode className="skill-icon" />
+        },
+        {
+            name: 'MongoDB',
+            icon: <FaDatabase className="skill-icon" />
+        }
     ];
 
+
+    // Certifications
     const certifications = [
         {
             title: "Frontend Development",
@@ -43,6 +97,7 @@ const About = () => {
             icon: <FaCertificate className="certificate-icon" />,
             type: "certification"
         },
+
         {
             title: "JavaScript Mastery",
             issuer: "Code Academy",
@@ -53,6 +108,7 @@ const About = () => {
             icon: <FaCode className="certificate-icon" />,
             type: "certification"
         },
+
         {
             title: "Responsive Web Design",
             issuer: "Web Dev Institute",
@@ -60,29 +116,23 @@ const About = () => {
             credentialId: "RWD-2024-078",
             verifyLink: "#",
             imageUrl: "/image/certificates/responsive-certificate.jpg",
-            icon: <SiCss3 className="certificate-icon" />,
+            icon: <FaCss3Alt className="certificate-icon" />,
             type: "certification"
         }
     ];
 
+
+    // Achievements
     const achievements = [
         {
             title: "Top Performer Award",
             issuer: "Web Dev Community",
             date: "2024",
-            description: "Recognized for outstanding contributions to open-source projects",
+            description:
+                "Recognized for outstanding contributions to open-source projects",
             icon: <FaTrophy className="achievement-icon" />,
             type: "achievement"
-         }
-        //,
-        // {
-        //     title: "Hackathon Winner",
-        //     issuer: "Tech Innovators 2024",
-        //     date: "2024",
-        //     description: "1st place in the annual web development hackathon",
-        //     icon: <FaMedal className="achievement-icon" />,
-        //     type: "achievement"
-        // }
+        }
     ];
 
     const containerVariants = {
