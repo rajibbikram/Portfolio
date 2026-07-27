@@ -15,13 +15,7 @@ export default function ProjectDetailClient({ project }) {
       </Link>
 
       <h1 className={styles.title}>{project.title}</h1>
-      <p className={styles.description}>{project.details}</p>
-
-      {project.images.length > 0 && (
-        <div className={styles.sliderWrapper}>
-          <ImageSlider images={project.images} />
-        </div>
-      )}
+      <p className={styles.description}>{project.description}</p>
 
       <div className={styles.technologies}>
         <h3>Technologies Used</h3>
@@ -32,14 +26,23 @@ export default function ProjectDetailClient({ project }) {
         </div>
       </div>
 
+      <div className={styles.technologies}>
+        <h3>Features</h3>
+        <div className={styles.techList}>
+          {project.features.map((feature, i) => (
+            <span key={i} className={styles.techTag}>{feature}</span>
+          ))}
+        </div>
+      </div>
+
       <div className={styles.links}>
-        {project.github && (
-          <a href={project.github} target="_blank" rel="noopener noreferrer" className={styles.linkButton}>
+        {project.githubUrl && (
+          <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" className={styles.linkButton}>
             <FaGithub /> GitHub
           </a>
         )}
-        {project.demo && (
-          <a href={project.demo} target="_blank" rel="noopener noreferrer" className={`${styles.linkButton} ${styles.primary}`}>
+        {project.liveUrl && project.liveUrl !== "#" && (
+          <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className={`${styles.linkButton} ${styles.primary}`}>
             <FaExternalLinkAlt /> Live Demo
           </a>
         )}
