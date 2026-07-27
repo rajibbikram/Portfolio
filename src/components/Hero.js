@@ -1,144 +1,140 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { TypeAnimation } from "react-type-animation";
-import Hero3D from "./Hero3D.js";
-import "./hero.css";
-
-import {
-  FaGithub,
-  FaLinkedin,
-  FaDownload,
-  FaArrowRight,
-} from "react-icons/fa";
+import Image from "next/image";
+import { FaGithub, FaLinkedin, FaDownload, FaArrowRight, FaEnvelope } from "react-icons/fa";
+import { personalData } from "@/data/personal";
 
 const Hero = () => {
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.1,
+        delayChildren: 0.2,
+      },
+    },
+  };
+
+  const itemVariants = {
+    hidden: { y: 20, opacity: 0 },
+    visible: {
+      y: 0,
+      opacity: 1,
+      transition: { duration: 0.5, ease: "easeOut" },
+    },
+  };
+
   return (
-    <section className="hero">
-
-      {/* Aurora Background */}
-      <div className="aurora aurora1"></div>
-      <div className="aurora aurora2"></div>
-
-      {/* Grid */}
-      <div className="grid"></div>
-
+    <section id="hero" className="hero">
       <div className="hero-container">
-
-        {/* LEFT */}
-
         <motion.div
-          className="hero-left"
-          initial={{ opacity: 0, x: -80 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 1 }}
+          className="hero-content"
+          variants={containerVariants}
+          initial="hidden"
+          animate="visible"
         >
+          {/* Profile Image */}
+          <motion.div className="hero-image" variants={itemVariants}>
+            <div className="image-wrapper">
+              <Image
+                src={personalData.avatar}
+                alt={personalData.name}
+                width={400}
+                height={400}
+                priority
+                className="profile-img"
+                quality={90}
+              />
+              <div className="image-glow"></div>
+            </div>
+          </motion.div>
 
-          <motion.span
-            className="badge"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: .4 }}
-          >
-            👋 Welcome to my portfolio
-          </motion.span>
+          {/* Text Content */}
+          <motion.div className="hero-text" variants={itemVariants}>
+            <motion.div className="hero-badge" variants={itemVariants}>
+              <span className="badge-dot"></span>
+              <span>Available for work</span>
+            </motion.div>
 
-          <motion.h1
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: .5 }}
-          >
-            Hi,
-            <br />
+            <motion.h1 className="hero-title" variants={itemVariants}>
+              Hi, I'm{" "}
+              <span className="gradient-text">{personalData.name}</span>
+            </motion.h1>
 
-            I'm <span>Rajib Bikram Shah</span>
+            <motion.p className="hero-subtitle" variants={itemVariants}>
+              {personalData.title}
+            </motion.p>
 
-          </motion.h1>
+            <motion.p className="hero-description" variants={itemVariants}>
+              {personalData.bio}
+            </motion.p>
 
-          <div className="typing">
+            {/* CTA Buttons */}
+            <motion.div className="hero-cta" variants={itemVariants}>
+              <a href="#projects" className="btn-primary" aria-label="View my projects">
+                View Projects
+                <FaArrowRight className="btn-icon" aria-hidden="true" />
+              </a>
+              <a
+                href={personalData.resume}
+                download
+                className="btn-secondary"
+                aria-label="Download resume"
+              >
+                <FaDownload className="btn-icon" aria-hidden="true" />
+                Download Resume
+              </a>
+            </motion.div>
 
-            <TypeAnimation
-              sequence={[
-                "Frontend Developer",
-                1500,
-
-                "React Developer",
-                1500,
-
-                "Next.js Developer",
-                1500,
-
-                "UI Designer",
-                1500,
-
-                "Creative Coder",
-                1500,
-              ]}
-              wrapper="span"
-              repeat={Infinity}
-            />
-
-          </div>
-
-          <p>
-            I build beautiful, responsive and interactive web applications
-            using React, Next.js and modern frontend technologies with clean UI
-            and smooth user experience.
-          </p>
-
-          <div className="buttons">
-
-            <a href="#projects" className="primary">
-
-              View Projects
-
-              <FaArrowRight />
-
-            </a>
-
-            <a
-              href="/RajibBikramShah.pdf"
-              download
-              className="secondary"
-            >
-
-              <FaDownload />
-
-              Download CV
-
-            </a>
-
-          </div>
-
-          <div className="socials">
-
-            <a href="#">
-              <FaGithub />
-            </a>
-
-            <a href="#">
-              <FaLinkedin />
-            </a>
-
-          </div>
-
+            {/* Social Links */}
+            <motion.div className="hero-social" variants={itemVariants}>
+              <a
+                href="https://github.com/rajibbikram"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="social-link"
+                aria-label="GitHub"
+              >
+                <FaGithub />
+              </a>
+              <a
+                href="https://www.linkedin.com/in/rajib-bikram-shah-55b81326a"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="social-link"
+                aria-label="LinkedIn"
+              >
+                <FaLinkedin />
+              </a>
+              <a
+                href={`mailto:${personalData.email}`}
+                className="social-link"
+                aria-label="Email"
+              >
+                <FaEnvelope />
+              </a>
+            </motion.div>
+          </motion.div>
         </motion.div>
 
-        {/* RIGHT */}
-
+        {/* Scroll Indicator */}
         <motion.div
-          className="hero-right"
-          initial={{ opacity: 0, x: 80 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 1 }}
+          className="scroll-indicator"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 1, duration: 0.5 }}
         >
-
-          <Hero3D />
-
+          <motion.div
+            className="scroll-arrow"
+            animate={{ y: [0, 10, 0] }}
+            transition={{ repeat: Infinity, duration: 1.5 }}
+          >
+            <FaArrowRight />
+          </motion.div>
         </motion.div>
-
       </div>
-
     </section>
   );
 };

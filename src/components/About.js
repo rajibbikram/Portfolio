@@ -2,424 +2,234 @@
 
 import { useState } from 'react';
 import Image from "next/image";
-import Profile from "../../public/image/profile.jpg";
-
-import { motion, AnimatePresence } from 'framer-motion';
-
-import {
-    FaReact,
-    FaNodeJs,
-    FaDatabase,
-    FaCode,
-    FaCertificate,
-    FaExternalLinkAlt,
-    FaTimes,
-    FaTrophy,
-    FaMedal,
-    FaCss3Alt
-} from 'react-icons/fa';
-
-import {
-    SiNextdotjs,
-    SiTailwindcss,
-    SiJavascript,
-    SiHtml5,
-    SiGit
-} from 'react-icons/si';
-
+import { motion } from 'framer-motion';
+import { personalData } from '@/data/personal';
+import { experienceData, educationData } from '@/data/experience';
+import { skillsData } from '@/data/skills';
+import { FaMapMarkerAlt, FaEnvelope, FaBriefcase, FaGraduationCap, FaCode, FaDatabase, FaServer, FaToolbox } from 'react-icons/fa';
 
 const About = () => {
+  const [selectedCertificate, setSelectedCertificate] = useState(null);
 
-    const [selectedCertificate, setSelectedCertificate] = useState(null);
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.1,
+        delayChildren: 0.2,
+      },
+    },
+  };
 
+  const itemVariants = {
+    hidden: { y: 20, opacity: 0 },
+    visible: {
+      y: 0,
+      opacity: 1,
+      transition: { duration: 0.5, ease: "easeOut" },
+    },
+  };
 
-    const handleCertificateClick = (cert, e) => {
-        e.preventDefault();
-        e.stopPropagation();
-        setSelectedCertificate(cert);
+  const stats = [
+    { label: "Years Experience", value: "3+", icon: <FaBriefcase /> },
+    { label: "Projects Completed", value: "15+", icon: <FaCode /> },
+    { label: "Technologies", value: "20+", icon: <FaToolbox /> },
+    { label: "Happy Clients", value: "10+", icon: <FaDatabase /> },
+  ];
+
+  const getCategoryIcon = (categoryName) => {
+    const icons = {
+      "Frontend": <FaCode />,
+      "Backend": <FaServer />,
+      "Tools & Others": <FaToolbox />,
     };
+    return icons[categoryName] || <FaCode />;
+  };
 
+  return (
+    <section className="about-section" id="about">
+      <div className="container">
+        {/* Header */}
+        <motion.div
+          className="section-header"
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true }}
+          variants={containerVariants}
+        >
+          <motion.span className="section-subtitle" variants={itemVariants}>
+            About Me
+          </motion.span>
+          <motion.h2 className="section-title" variants={itemVariants}>
+            Passionate About Creating{" "}
+            <span className="highlight">Digital Excellence</span>
+          </motion.h2>
+          <motion.div className="divider" variants={itemVariants}></motion.div>
+        </motion.div>
 
-    // Skills
-    const skills = [
-        {
-            name: 'React.js',
-            icon: <FaReact className="skill-icon" />
-        },
-        {
-            name: 'Next.js',
-            icon: <SiNextdotjs className="skill-icon" />
-        },
-        {
-            name: 'JavaScript',
-            icon: <SiJavascript className="skill-icon" />
-        },
-        {
-            name: 'HTML5',
-            icon: <SiHtml5 className="skill-icon" />
-        },
-        {
-            name: 'CSS3',
-            icon: <FaCss3Alt className="skill-icon" />
-        },
-        {
-            name: 'Tailwind CSS',
-            icon: <SiTailwindcss className="skill-icon" />
-        },
-        {
-            name: 'Node.js',
-            icon: <FaNodeJs className="skill-icon" />
-        },
-        {
-            name: 'Git',
-            icon: <SiGit className="skill-icon" />
-        },
-        {
-            name: 'Responsive Design',
-            icon: <FaCode className="skill-icon" />
-        },
-        {
-            name: 'MongoDB',
-            icon: <FaDatabase className="skill-icon" />
-        }
-    ];
-
-
-    // Certifications
-    const certifications = [
-        {
-            title: "Frontend Development",
-            issuer: "IT Training Center",
-            date: "2025",
-            credentialId: "FD-2025-001",
-            verifyLink: "#",
-            imageUrl: "/image/certificates/react-certificate.jpg",
-            icon: <FaCertificate className="certificate-icon" />,
-            type: "certification"
-        },
-
-        {
-            title: "JavaScript Mastery",
-            issuer: "Code Academy",
-            date: "2024",
-            credentialId: "JS-2024-045",
-            verifyLink: "#",
-            imageUrl: "/image/certificates/js-certificate.jpg",
-            icon: <FaCode className="certificate-icon" />,
-            type: "certification"
-        },
-
-        {
-            title: "Responsive Web Design",
-            issuer: "Web Dev Institute",
-            date: "2024",
-            credentialId: "RWD-2024-078",
-            verifyLink: "#",
-            imageUrl: "/image/certificates/responsive-certificate.jpg",
-            icon: <FaCss3Alt className="certificate-icon" />,
-            type: "certification"
-        }
-    ];
-
-
-    // Achievements
-    const achievements = [
-        {
-            title: "Top Performer Award",
-            issuer: "Web Dev Community",
-            date: "2024",
-            description:
-                "Recognized for outstanding contributions to open-source projects",
-            icon: <FaTrophy className="achievement-icon" />,
-            type: "achievement"
-        }
-    ];
-
-    const containerVariants = {
-        hidden: { opacity: 0 },
-        visible: {
-            opacity: 1,
-            transition: {
-                staggerChildren: 0.1,
-                delayChildren: 0.2
-            }
-        }
-    };
-
-    const itemVariants = {
-        hidden: { y: 20, opacity: 0 },
-        visible: {
-            y: 0,
-            opacity: 1,
-            transition: {
-                duration: 0.5
-            }
-        }
-    };
-
-    return (
-        <section className="about-section" id="about">
-            <div className="containerr">
-                <motion.div
-                    className="about-content"
-                    initial="hidden"
-                    whileInView="visible"
-                    viewport={{ once: true }}
-                    variants={containerVariants}
-                >
-                    <motion.div className="about-image" variants={itemVariants}>
-                        <Image
-                            src={Profile}
-                            alt="Rajib Bikram Shah"
-                            width={450}
-                            height={600}
-                            className="profile-image"
-                            priority
-                        />
-                    </motion.div>
-
-                    <motion.div className="about-details" variants={itemVariants}>
-                        <div className="about-text">
-                            <motion.span className="section-subtitle" variants={itemVariants}>
-                                About Me
-                            </motion.span>
-                            <motion.h2 className="section-title" variants={itemVariants}>
-                                Transforming Ideas Into <span className="highlight">Digital Reality</span>
-                            </motion.h2>
-
-                            <motion.div className="divider" variants={itemVariants}></motion.div>
-
-                            <motion.p className="about-description" variants={itemVariants}>
-                                Hi! I'm Rajib Bikram Shah, a passionate Frontend Developer with expertise in creating
-                                modern, responsive, and user-friendly web applications. I specialize in React.js,
-                                and modern JavaScript frameworks to build seamless digital experiences.
-                            </motion.p>
-
-                            <motion.p className="about-description" variants={itemVariants}>
-                                With a strong foundation in computer science and hands-on experience in web development,
-                                I bring ideas to life with clean, efficient code and attention to detail. I'm dedicated to
-                                continuous learning and staying updated with the latest industry trends.
-                            </motion.p>
-                        </div>
-
-                        <motion.div className="skills-section" variants={itemVariants}>
-                            <h4 className="skills-title">My Skills</h4>
-                            <motion.div 
-                                className="skills-container"
-                                variants={containerVariants}
-                            >
-                                {skills.map((skill, index) => (
-                                    <motion.div
-                                        key={index}
-                                        className="skill-item"
-                                        whileHover={{ scale: 1.05 }}
-                                        variants={itemVariants}
-                                    >
-                                        <div className="skill-icon">
-                                            {skill.icon}
-                                        </div>
-                                        <span className="skill-name">{skill.name}</span>
-                                    </motion.div>
-                                ))}
-                            </motion.div>
-                        </motion.div>
-                    </motion.div>
-                </motion.div>
-
-                {/* Certifications Section */}
-                <motion.div 
-                    className="section-wrapper"
-                    initial="hidden"
-                    whileInView="visible"
-                    viewport={{ once: true, margin: "-100px" }}
-                    variants={containerVariants}
-                >
-                    <motion.h3 className="section-subtitle" variants={itemVariants}>
-                        <FaCertificate className="icon" /> Certifications
-                    </motion.h3>
-                    <motion.h2 className="section-title" variants={itemVariants}>
-                        My <span className="highlight">Professional</span> Credentials
-                    </motion.h2>
-
-                    <motion.div className="divider" variants={itemVariants}></motion.div>
-
-                    <motion.div 
-                        className="certificates-container" 
-                        variants={containerVariants}
-                    >
-                        {certifications.map((cert, index) => (
-                            <motion.div
-                                key={`cert-${index}`}
-                                className="certificate-card"
-                                variants={itemVariants}
-                                whileHover={{ y: -5, boxShadow: '0 10px 30px rgba(0,0,0,0.15)' }}
-                                transition={{ duration: 0.3, ease: 'easeInOut' }}
-                            >
-                            <div className="certificate-card-inner">
-                                <div className="certificate-icon">
-                                    {cert.icon}
-                                </div>
-                                <div className="certificate-content">
-                                    <h4 className="certificate-title">{cert.title}</h4>
-                                    <div className="certificate-meta">
-                                        <span className="issuer">{cert.issuer}</span>
-                                        <span className="separator">•</span>
-                                        <span className="date">{cert.date}</span>
-                                    </div>
-                                    {cert.credentialId && (
-                                        <div className="credential-id">
-                                            <span className="id-label">ID:</span> {cert.credentialId}
-                                        </div>
-                                    )}
-                                </div>
-                            </div>
-                            <div className="certificate-actions">
-                                {cert.verifyLink && (
-                                    <a
-                                        href={cert.verifyLink}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        className="verify-link"
-                                        onClick={(e) => e.stopPropagation()}
-                                    >
-                                        <FaExternalLinkAlt className="external-icon" /> Verify
-                                    </a>
-                                )}
-                                {cert.imageUrl && (
-                                    <button
-                                        className="view-certificate-btn"
-                                        onClick={(e) => handleCertificateClick(cert, e)}
-                                        aria-label={`View ${cert.title} certificate`}
-                                    >
-                                        <FaCertificate className="certificate-icon" />
-                                        <span>View Certificate</span>
-                                    </button>
-                                )}
-                            </div>
-                        </motion.div>
-                    ))}
-                </motion.div>
+        {/* Stats Grid */}
+        <motion.div
+          className="stats-grid"
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true }}
+          variants={containerVariants}
+        >
+          {stats.map((stat, index) => (
+            <motion.div
+              key={index}
+              className="stat-card"
+              variants={itemVariants}
+              whileHover={{ y: -5, scale: 1.02 }}
+            >
+              <div className="stat-icon">{stat.icon}</div>
+              <div className="stat-value">{stat.value}</div>
+              <div className="stat-label">{stat.label}</div>
             </motion.div>
+          ))}
+        </motion.div>
 
-                {/* Section Break */}
-                <div className="section-break"></div>
+        {/* Bio Section */}
+        <motion.div
+          className="about-content"
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true }}
+          variants={containerVariants}
+        >
+          <motion.div className="about-text" variants={itemVariants}>
+            <p className="about-description">
+              {personalData.bio}
+            </p>
+            <p className="about-description">
+              I specialize in building modern, responsive web applications using React, Next.js, and other cutting-edge technologies.
+              With a strong foundation in both frontend and backend development, I bring ideas to life with clean, efficient code
+              and attention to detail.
+            </p>
+          </motion.div>
 
-                {/* Achievements Section */}
-                <motion.div
-                    className="section-wrapper"
-                    initial="hidden"
-                    whileInView="visible"
-                    viewport={{ once: true, margin: "-100px" }}
-                    variants={containerVariants}
-                >
-                    <motion.h3 className="section-subtitle" variants={itemVariants}>
-                        <FaTrophy className="icon" /> Achievements
-                    </motion.h3>
-                    <motion.h2 className="section-title" variants={itemVariants}>
-                        My <span className="highlight">Notable</span> Accomplishments
-                    </motion.h2>
-
-                    <motion.div className="divider" variants={itemVariants}></motion.div>
-
-                    <motion.div 
-                        className="achievements-container" 
-                        variants={containerVariants}
-                    >
-                        {achievements.map((achievement, index) => (
-                            <motion.div
-                                key={`ach-${index}`}
-                                className="achievement-card"
-                                variants={itemVariants}
-                                whileHover={{ y: -5, boxShadow: '0 10px 30px rgba(0,0,0,0.1)' }}
-                                transition={{ duration: 0.3, ease: 'easeInOut' }}
-                            >
-                                <div className="achievement-icon-wrapper">
-                                    {achievement.icon}
-                                </div>
-                                <div className="achievement-content">
-                                    <h4 className="achievement-title">{achievement.title}</h4>
-                                    <div className="achievement-meta">
-                                        <span className="issuer">{achievement.issuer}</span>
-                                        <span className="separator">•</span>
-                                        <span className="date">{achievement.date}</span>
-                                    </div>
-                                    {achievement.description && (
-                                        <p className="achievement-description">
-                                            {achievement.description}
-                                        </p>
-                                    )}
-                                </div>
-                            </motion.div>
-                        ))}
-                    </motion.div>
-                </motion.div>
+          {/* Contact Info */}
+          <motion.div className="contact-info" variants={itemVariants}>
+            <div className="contact-item">
+              <div className="contact-icon">
+                <FaMapMarkerAlt />
+              </div>
+              <div className="contact-details">
+                <span className="contact-label">Location</span>
+                <span className="contact-value">{personalData.location}</span>
+              </div>
             </div>
-
-        {/* Certificate Modal */}
-        <AnimatePresence>
-            {selectedCertificate && (
-                <motion.div
-                    className="certificate-modal"
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    exit={{ opacity: 0 }}
-                    transition={{ duration: 0.2 }}
-                    onClick={(e) => {
-                        if (e.target.classList.contains('certificate-modal')) {
-                            setSelectedCertificate(null);
-                        }
-                    }}
+            <div className="contact-item">
+              <div className="contact-icon">
+                <FaEnvelope />
+              </div>
+              <div className="contact-details">
+                <span className="contact-label">Email</span>
+                <a
+                  href={`mailto:${personalData.email}`}
+                  className="contact-value"
                 >
-                    <motion.div
-                        className="certificate-modal-content"
-                        initial={{ scale: 0.95, opacity: 0 }}
-                        animate={{ scale: 1, opacity: 1 }}
-                        exit={{ scale: 0.95, opacity: 0 }}
-                        transition={{ type: 'spring', damping: 25, stiffness: 300 }}
-                    >
-                        <button
-                            className="close-modal"
-                            onClick={(e) => {
-                                e.stopPropagation();
-                                setSelectedCertificate(null);
-                            }}
-                            aria-label="Close certificate modal"
-                        >
-                            <FaTimes />
-                        </button>
-                        <div className="certificate-image-container">
-                            <Image
-                                src={selectedCertificate.imageUrl}
-                                alt={`${selectedCertificate.title} Certificate`}
-                                width={800}
-                                height={600}
-                                className="object-contain max-w-full h-auto"
-                                quality={100}
-                                priority
-                                unoptimized={false}
-                            />
-                        </div>
-                        <div className="certificate-modal-footer">
-                            <h4>{selectedCertificate.title}</h4>
-                            <p>Issued by {selectedCertificate.issuer} • {selectedCertificate.date}</p>
-                            {selectedCertificate.verifyLink && (
-                                <a
-                                    href={selectedCertificate.verifyLink}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="verify-link"
-                                    onClick={(e) => e.stopPropagation()}
-                                >
-                                    Verify Certificate <FaExternalLinkAlt className="text-xs" />
-                                </a>
-                            )}
-                        </div>
-                    </motion.div>
+                  {personalData.email}
+                </a>
+              </div>
+            </div>
+          </motion.div>
+        </motion.div>
+
+        {/* Skills Section */}
+        <motion.div
+          className="skills-section"
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true }}
+          variants={containerVariants}
+        >
+          <motion.h3 className="skills-title" variants={itemVariants}>
+            Technical Skills
+          </motion.h3>
+          <motion.div className="skills-grid" variants={containerVariants}>
+            {skillsData.categories.map((category, catIndex) => (
+              <motion.div
+                key={catIndex}
+                className="skill-category"
+                variants={itemVariants}
+              >
+                <div className="category-header">
+                  <div className="category-icon">
+                    {getCategoryIcon(category.name)}
+                  </div>
+                  <h4 className="category-name">{category.name}</h4>
+                </div>
+                <div className="category-skills">
+                  {category.skills.map((skill, skillIndex) => (
+                    <div key={skillIndex} className="skill-pill">
+                      {skill.name}
+                    </div>
+                  ))}
+                </div>
+              </motion.div>
+            ))}
+          </motion.div>
+        </motion.div>
+
+        {/* Experience & Education */}
+        <motion.div
+          className="timeline-section"
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true }}
+          variants={containerVariants}
+        >
+          <motion.div className="timeline-column" variants={itemVariants}>
+            <h3 className="timeline-title">
+              <FaBriefcase /> Experience
+            </h3>
+            <div className="timeline">
+              {experienceData.map((exp, index) => (
+                <motion.div
+                  key={index}
+                  className="timeline-item"
+                  variants={itemVariants}
+                >
+                  <div className="timeline-dot"></div>
+                  <div className="timeline-content">
+                    <h4 className="timeline-role">{exp.title}</h4>
+                    <p className="timeline-company">{exp.company}</p>
+                    <p className="timeline-period">{exp.period}</p>
+                    <p className="timeline-description">{exp.description}</p>
+                  </div>
                 </motion.div>
-            )}
-        </AnimatePresence>
-        </section>
-    );
+              ))}
+            </div>
+          </motion.div>
+
+          <motion.div className="timeline-column" variants={itemVariants}>
+            <h3 className="timeline-title">
+              <FaGraduationCap /> Education
+            </h3>
+            <div className="timeline">
+              {educationData.map((edu, index) => (
+                <motion.div
+                  key={index}
+                  className="timeline-item"
+                  variants={itemVariants}
+                >
+                  <div className="timeline-dot"></div>
+                  <div className="timeline-content">
+                    <h4 className="timeline-role">{edu.degree}</h4>
+                    <p className="timeline-company">{edu.institution}</p>
+                    <p className="timeline-period">{edu.period}</p>
+                    <p className="timeline-description">{edu.description}</p>
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+          </motion.div>
+        </motion.div>
+      </div>
+    </section>
+  );
 };
 
 export default About;

@@ -1,5 +1,7 @@
 "use client";
+
 import { useState } from "react";
+import { motion } from "framer-motion";
 import {
   FaEnvelope,
   FaPhone,
@@ -7,7 +9,9 @@ import {
   FaInstagram,
   FaLinkedin,
   FaGithub,
+  FaMapMarkerAlt,
 } from "react-icons/fa";
+import { personalData } from "@/data/personal";
 
 const socialLinks = [
   {
@@ -35,35 +39,33 @@ const socialLinks = [
 const initialForm = { name: "", email: "", message: "" };
 
 export default function Contact() {
-  const [form, setForm] = useState(initialForm);
   const [status, setStatus] = useState({ state: "idle", message: "" });
-
-  const handleChange = (e) => {
-    const { name, value } = e.target;
-    setForm((prev) => ({ ...prev, [name]: value }));
-  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setStatus({ state: "loading", message: "" });
 
     try {
-      const res = await fetch("/api/contact", {
+      // Using Web3Forms for static site email
+      const formData = new FormData(e.target);
+      formData.append("access_key", "ad4e38a5-af9d-41c3-8c32-24fb066245ea");
+
+      const res = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
+        body: formData,
       });
+
       const data = await res.json();
 
-      if (!res.ok) {
-        throw new Error(data?.error || "Something went wrong.");
+      if (!res.ok || !data.success) {
+        throw new Error(data?.message || "Something went wrong.");
       }
 
       setStatus({
         state: "success",
         message: "Thanks! Your message has been sent.",
       });
-      setForm(initialForm);
+      e.target.reset();
     } catch (err) {
       setStatus({
         state: "error",
@@ -74,40 +76,98 @@ export default function Contact() {
 
   const isLoading = status.state === "loading";
 
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.1,
+        delayChildren: 0.2,
+      },
+    },
+  };
+
+  const itemVariants = {
+    hidden: { y: 20, opacity: 0 },
+    visible: {
+      y: 0,
+      opacity: 1,
+      transition: { duration: 0.5, ease: "easeOut" },
+    },
+  };
+
   return (
-    <section id="contact" className="contact">
-      <div className="contact-container">
-        <h1 className="contact-title">Get In Touch</h1>
-        <p className="contact-subtitle">
-          Have a project in mind or want to chat? Feel free to reach out!
-        </p>
+    <section id="contact" className="contact-section">
+      <div className="container">
+        {/* Header */}
+        <motion.div
+          className="section-header"
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true }}
+          variants={containerVariants}
+        >
+          <motion.span className="section-subtitle" variants={itemVariants}>
+            Get In Touch
+          </motion.span>
+          <motion.h2 className="section-title" variants={itemVariants}>
+            Let's Work <span className="highlight">Together</span>
+          </motion.h2>
+          <motion.div className="divider" variants={itemVariants}></motion.div>
+        </motion.div>
 
         <div className="contact-grid">
-          <div className="contact-info-side">
-            <h3>Contact Information</h3>
-            <p>Feel free to reach out through any of these channels:</p>
+          {/* Contact Info */}
+          <motion.div
+            className="contact-info"
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            variants={containerVariants}
+          >
+            <motion.p className="contact-intro" variants={itemVariants}>
+              Have a project in mind or want to chat? Feel free to reach out through
+              any of these channels. I'm always open to discussing new projects and
+              ideas.
+            </motion.p>
 
-            <div className="contact-info-item">
-              <div className="contact-info-icon">
-                <FaEnvelope />
+            <motion.div className="contact-details" variants={itemVariants}>
+              <div className="contact-item">
+                <div className="contact-icon">
+                  <FaEnvelope />
+                </div>
+                <div className="contact-text">
+                  <span className="contact-label">Email</span>
+                  <a href={`mailto:${personalData.email}`}>
+                    {personalData.email}
+                  </a>
+                </div>
               </div>
-              <div className="contact-info-text">
-                <h4>Email</h4>
-                <a href="mailto:shahrajib278@gmail.com">shahrajib278@gmail.com</a>
-              </div>
-            </div>
 
-            <div className="contact-info-item">
-              <div className="contact-info-icon">
-                <FaPhone />
+              <div className="contact-item">
+                <div className="contact-icon">
+                  <FaPhone />
+                </div>
+                <div className="contact-text">
+                  <span className="contact-label">Phone</span>
+                  <a href={`tel:${personalData.phone}`}>
+                    {personalData.phone}
+                  </a>
+                </div>
               </div>
-              <div className="contact-info-text">
-                <h4>Phone</h4>
-                <a href="tel:+977-9765347443">+977-9765347443</a>
-              </div>
-            </div>
 
-            <div className="social-links">
+              <div className="contact-item">
+                <div className="contact-icon">
+                  <FaMapMarkerAlt />
+                </div>
+                <div className="contact-text">
+                  <span className="contact-label">Location</span>
+                  <span>{personalData.location}</span>
+                </div>
+              </div>
+            </motion.div>
+
+            <motion.div className="social-links" variants={itemVariants}>
               {socialLinks.map((social) => (
                 <a
                   key={social.name}
@@ -115,72 +175,101 @@ export default function Contact() {
                   target="_blank"
                   rel="noopener noreferrer"
                   className="social-link"
-                  aria-label={social.name}
+                  aria-label={`Visit ${social.name} profile`}
                 >
-                  {social.icon}
+                  <span aria-hidden="true">{social.icon}</span>
                 </a>
               ))}
-            </div>
-          </div>
+            </motion.div>
 
-          <form className="contact-form" onSubmit={handleSubmit} noValidate>
-            <div className="form-field">
+            <motion.div className="resume-download" variants={itemVariants}>
+              <a
+                href={personalData.resume}
+                download
+                className="resume-link"
+                aria-label="Download resume as PDF"
+              >
+                Download Resume
+              </a>
+            </motion.div>
+          </motion.div>
+
+          {/* Contact Form */}
+          <motion.form
+            className="contact-form"
+            onSubmit={handleSubmit}
+            noValidate
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            variants={containerVariants}
+          >
+            <motion.div className="form-field" variants={itemVariants}>
               <label htmlFor="name">Name</label>
               <input
                 id="name"
                 name="name"
                 type="text"
-                value={form.name}
-                onChange={handleChange}
                 placeholder="Your name"
                 required
                 disabled={isLoading}
               />
-            </div>
+            </motion.div>
 
-            <div className="form-field">
+            <motion.div className="form-field" variants={itemVariants}>
               <label htmlFor="email">Email</label>
               <input
                 id="email"
                 name="email"
                 type="email"
-                value={form.email}
-                onChange={handleChange}
                 placeholder="you@example.com"
                 required
                 disabled={isLoading}
               />
-            </div>
+            </motion.div>
 
-            <div className="form-field">
+            <motion.div className="form-field" variants={itemVariants}>
               <label htmlFor="message">Message</label>
               <textarea
                 id="message"
                 name="message"
                 rows={5}
-                value={form.message}
-                onChange={handleChange}
                 placeholder="Tell me about your project..."
                 required
                 disabled={isLoading}
               />
-            </div>
+            </motion.div>
 
-            <button type="submit" className="contact-submit" disabled={isLoading}>
+            <motion.button
+              type="submit"
+              className="contact-submit"
+              disabled={isLoading}
+              variants={itemVariants}
+            >
               {isLoading ? "Sending..." : "Send Message"}
-            </button>
+            </motion.button>
 
             {status.state === "success" && (
-              <p className="form-status form-status-success" role="status">
+              <motion.p
+                className="form-status form-status-success"
+                role="status"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+              >
                 {status.message}
-              </p>
+              </motion.p>
             )}
             {status.state === "error" && (
-              <p className="form-status form-status-error" role="alert">
+              <motion.p
+                className="form-status form-status-error"
+                role="alert"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+              >
                 {status.message}
-              </p>
+              </motion.p>
             )}
-          </form>
+          </motion.form>
         </div>
       </div>
     </section>

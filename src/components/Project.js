@@ -1,85 +1,193 @@
-import React from "react";
-import Link from 'next/link';
-import { FaGithub, FaExternalLinkAlt } from 'react-icons/fa';
+"use client";
 
-//image import of Ecomarce project
-import Hero from '../../public/image/ecomarce/hero.png';
-import HomePage from '../../public/image/ecomarce/homepage.png';
-import LoginPage from '../../public/image/ecomarce/loginpage.png';
-import Profile from '../../public/image/ecomarce/profile.png';
-import Review from '../../public/image/ecomarce/rat.png';
-import RegisterPage from '../../public/image/ecomarce/registerpage.png';
-
-//image import of Exam Portal project
-import Aaa from '../../public/image/Exam/aa.jpeg';
-import AddCat from '../../public/image/Exam/addcat.jpeg';
-import Cat from '../../public/image/Exam/cat.jpeg';
-import Heero from '../../public/image/Exam/hero.jpeg';
-import Userpro from '../../public/image/Exam/userpro.jpeg';
-
-
-
-export const projectsData = [
-  {
-    id: 1,
-    title: "Ecomarc",
-    details: "Full-stack e-commerce platform with authentication, catalog, cart, and payments.",
-    slug: "ecomarc",
-    technologies: ["MERN Stack", "React.js", "Node.js", "Express", "MongoDB"],
-    github: "https://github.com/rajibbikram/Ecomarce-Web.git",
-    demo: "#",
-    images: [Hero, HomePage, LoginPage,Profile,Review,RegisterPage]
-  },
-  {
-    id: 2,
-    title: "The Exam Portal",
-    details: "Online examination system allowing students to take tests and get automatic results.",
-    slug: "exam-portal",
-    technologies: ["React.js", "Java", "Postgres", "Spring Boot", "bootstrap"],
-    github: "https://github.com/bikalpcdr/Exam--Portal.git",
-    demo: "#",
-    images: [Heero, Userpro,Cat,AddCat,Aaa]
-  }
-  ,
-  {
-    id: 5,
-    title: "Plan-Nepal-Travel-and-Tours",
-    details: "The Plan Nepal Travel and Tours Clone is a travel website that provides information about tour packages, destinations, and booking options. It is designed to help users explore and plan their trips easily.",
-    slug: "pan-nepal-travel-and-tours",
-    technologies: [ "HTML", "SCSS", "bootstrap"],
-    github: "https://github.com/rajibbikram/Plan-Nepal-Travel-and-Tours.git",
-    demo: "#",
-    images: ["/homepage.png", "/loginpage.png", "/registerpage.png"]
-  }
-];
-
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import Image from "next/image";
+import { FaGithub, FaExternalLinkAlt, FaFilter } from "react-icons/fa";
+import { projectsData, projectCategories } from "@/data/projects";
 
 export default function Project() {
+  const [selectedCategory, setSelectedCategory] = useState("All");
+
+  const filteredProjects =
+    selectedCategory === "All"
+      ? projectsData
+      : projectsData.filter((project) => project.category === selectedCategory);
+
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.1,
+        delayChildren: 0.2,
+      },
+    },
+  };
+
+  const itemVariants = {
+    hidden: { y: 20, opacity: 0 },
+    visible: {
+      y: 0,
+      opacity: 1,
+      transition: { duration: 0.5, ease: "easeOut" },
+    },
+  };
+
   return (
-    <section id="projects" className="projects-container">
-      <h1 className="projects-title">Featured Projects</h1>
-      <div className="projects-grid">
-        {projectsData.map((project, index) => (
-          <article key={project.id} className="project-card" style={{ '--index': index }}>
-            <div className="project-content">
-              <h2 className="project-title">{project.title}</h2>
-              <p className="project-description">{project.details}</p>
-              <div className="project-meta">
-                {project.technologies.map((tech, i) => (
-                  <span key={i} className="project-tag">{tech}</span>
-                ))}
-              </div>
-              <div className="project-links">
-                <Link href={project.github} className="project-link secondary" target="_blank" rel="noopener noreferrer">
-                  <FaGithub /> Code
-                </Link>
-                <Link href={`/projects/${project.slug}`} className="project-link primary">
-                  View Project <FaExternalLinkAlt />
-                </Link>
-              </div>
-            </div>
-          </article>
-        ))}
+    <section id="projects" className="projects-section">
+      <div className="container">
+        {/* Header */}
+        <motion.div
+          className="section-header"
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true }}
+          variants={containerVariants}
+        >
+          <motion.span className="section-subtitle" variants={itemVariants}>
+            My Work
+          </motion.span>
+          <motion.h2 className="section-title" variants={itemVariants}>
+            Featured <span className="highlight">Projects</span>
+          </motion.h2>
+          <motion.div className="divider" variants={itemVariants}></motion.div>
+        </motion.div>
+
+        {/* Filter Buttons */}
+        <motion.div
+          className="filter-container"
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true }}
+          variants={containerVariants}
+        >
+          <div className="filter-header">
+            <FaFilter className="filter-icon" />
+            <span>Filter by category</span>
+          </div>
+          <div className="filter-buttons">
+            {projectCategories.map((category) => (
+              <button
+                key={category}
+                onClick={() => setSelectedCategory(category)}
+                className={`filter-button ${
+                  selectedCategory === category ? "active" : ""
+                }`}
+              >
+                {category}
+              </button>
+            ))}
+          </div>
+        </motion.div>
+
+        {/* Projects Grid */}
+        <motion.div
+          className="projects-grid"
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true }}
+          variants={containerVariants}
+        >
+          <AnimatePresence mode="wait">
+            {filteredProjects.map((project, index) => (
+              <motion.article
+                key={project.id}
+                className="project-card"
+                variants={itemVariants}
+                layout
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -20 }}
+                transition={{ duration: 0.3 }}
+              >
+                {/* Project Image */}
+                <div className="project-image">
+                  <Image
+                    src={project.image}
+                    alt={project.title}
+                    width={600}
+                    height={400}
+                    className="project-img"
+                    loading="lazy"
+                    quality={85}
+                  />
+                  <div className="project-overlay">
+                    <div className="overlay-content">
+                      <span className="status-badge">
+                        {project.status === "completed" ? "Completed" : "In Progress"}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Project Content */}
+                <div className="project-content">
+                  <h3 className="project-title">{project.title}</h3>
+                  <p className="project-description">{project.description}</p>
+
+                  {/* Technologies */}
+                  <div className="project-technologies">
+                    {project.technologies.slice(0, 4).map((tech, i) => (
+                      <span key={i} className="tech-tag">
+                        {tech}
+                      </span>
+                    ))}
+                    {project.technologies.length > 4 && (
+                      <span className="tech-tag more">
+                        +{project.technologies.length - 4}
+                      </span>
+                    )}
+                  </div>
+
+                  {/* Features */}
+                  <div className="project-features">
+                    {project.features.slice(0, 3).map((feature, i) => (
+                      <span key={i} className="feature-item">
+                        • {feature}
+                      </span>
+                    ))}
+                  </div>
+
+                  {/* Links */}
+                  <div className="project-links">
+                    <a
+                      href={project.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="project-link github"
+                      aria-label={`View GitHub repository for ${project.title}`}
+                    >
+                      <FaGithub aria-hidden="true" />
+                      <span>Code</span>
+                    </a>
+                    <a
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="project-link live"
+                      aria-label={`View live demo of ${project.title}`}
+                    >
+                      <FaExternalLinkAlt aria-hidden="true" />
+                      <span>Live Demo</span>
+                    </a>
+                  </div>
+                </div>
+              </motion.article>
+            ))}
+          </AnimatePresence>
+        </motion.div>
+
+        {/* Empty State */}
+        {filteredProjects.length === 0 && (
+          <motion.div
+            className="empty-state"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+          >
+            <p>No projects found in this category.</p>
+          </motion.div>
+        )}
       </div>
     </section>
   );

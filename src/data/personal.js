@@ -1,10 +1,10 @@
 export const personalData = {
   name: "Rajib Bikram Shah",
-  title: "Full Stack Developer",
-  bio: "Passionate full-stack developer with expertise in modern web technologies. I love building scalable applications and creating exceptional user experiences.",
+  title: "Frontend Developer",
+  bio: "Passionate frontend developer with expertise in modern web technologies. I love building beautiful, responsive user interfaces and creating exceptional user experiences.",
   location: "Kathmandu, Nepal",
   email: "shahrajib278@gmail.com",
   phone: "+977 9765347443",
-  resume: "/RajibBikramShah(CV).pdf",
+  resume: "/RajibBikramShah.pdf",
   avatar: "/image/profile.jpg"
 };

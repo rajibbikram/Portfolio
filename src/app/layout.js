@@ -31,17 +31,100 @@ const poppins = Poppins({
 // ==============================
 export const metadata = {
   title: {
-    default: "Rajib Bikram Shah - Portfolio",
+    default: "Rajib Bikram Shah - Frontend Developer",
     template: "%s | Rajib Bikram Shah",
   },
   description:
-    "Professional portfolio of Rajib Bikram Shah - Web Developer & Designer",
+    "Professional portfolio of Rajib Bikram Shah - Frontend Developer specializing in React, Next.js, and modern web technologies. Building exceptional digital experiences.",
+  keywords: ["Rajib Bikram Shah", "Frontend Developer", "React Developer", "Next.js", "Web Developer", "Portfolio"],
+  authors: [{ name: "Rajib Bikram Shah" }],
+  creator: "Rajib Bikram Shah",
+  publisher: "Rajib Bikram Shah",
+  formatDetection: {
+    email: false,
+    address: false,
+    telephone: false,
+  },
+  metadataBase: new URL("https://rajibbikramshah.com.np"),
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    url: "https://rajibbikramshah.com.np",
+    title: "Rajib Bikram Shah - Frontend Developer",
+    description: "Professional portfolio of Rajib Bikram Shah - Frontend Developer specializing in React, Next.js, and modern web technologies.",
+    siteName: "Rajib Bikram Shah Portfolio",
+    images: [
+      {
+        url: "/image/profile.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Rajib Bikram Shah - Frontend Developer",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Rajib Bikram Shah - Frontend Developer",
+    description: "Professional portfolio of Rajib Bikram Shah - Frontend Developer specializing in React, Next.js, and modern web technologies.",
+    images: ["/image/profile.jpg"],
+    creator: "@rajibbikram",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
   icons: {
     icon: "/favicon.png",
     shortcut: "/favicon.png",
     apple: "/image/profile.jpg",
   },
   themeColor: "#2563eb",
+};
+
+// ==============================
+// JSON-LD STRUCTURED DATA
+// ==============================
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Rajib Bikram Shah",
+  jobTitle: "Frontend Developer",
+  url: "https://rajibbikramshah.com.np",
+  sameAs: [
+    "https://github.com/rajibbikram",
+    "https://www.linkedin.com/in/rajib-bikram-shah-55b81326a",
+    "https://www.facebook.com/rajib.thakure",
+    "https://www.instagram.com/rajib.thakure",
+  ],
+  email: "shahrajib278@gmail.com",
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Kathmandu",
+    addressCountry: "NP",
+  },
+  description: "Frontend Developer specializing in React, Next.js, and modern web technologies. Building exceptional digital experiences.",
+  knowsAbout: [
+    "React",
+    "Next.js",
+    "TypeScript",
+    "JavaScript",
+    "Node.js",
+    "MongoDB",
+    "PostgreSQL",
+    "Tailwind CSS",
+    "Web Development",
+    "Full Stack Development",
+  ],
 };
 
 // ==============================
@@ -61,6 +144,12 @@ export default function RootLayout({ children }) {
       lang="en"
       className={`${inter.variable} ${spaceGrotesk.variable} ${poppins.variable} scroll-smooth`}
     >
+      <head>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
+      </head>
       <body className="antialiased bg-black text-white">
         {/* Background UI */}
         <Background />
