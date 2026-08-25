@@ -48,19 +48,7 @@ const Services = () => {
       title: "Performance Optimization",
       description: "Optimizing web applications for speed, SEO, and user experience to ensure fast load times and high rankings.",
       features: ["Code Splitting", "Image Optimization", "SEO Best Practices", "Core Web Vitals"],
-    },
-    {
-      icon: <FaCogs />,
-      title: "API Integration",
-      description: "Seamlessly integrating third-party APIs and services to extend functionality and connect with external systems.",
-      features: ["REST/GraphQL", "Payment Gateways", "Social Media APIs", "Cloud Services"],
-    },
-    {
-      icon: <FaMobileAlt />,
-      title: "Mobile-First Development",
-      description: "Creating mobile-first experiences that work flawlessly across all devices and screen sizes.",
-      features: ["Responsive Design", "PWA Development", "Touch Optimization", "Cross-Platform"],
-    },
+    }
   ];
 
   return (

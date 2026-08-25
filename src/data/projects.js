@@ -34,6 +34,18 @@ export const projectsData = [
     githubUrl: "https://github.com/rajibbikram/Plan-Nepal-Travel-and-Tours.git",
     category: "Frontend",
     status: "completed"
+  },
+   {
+    id: 4,
+    title: "Durbar Medical Suppliers Pvt.Ltd.",
+    description: "Durbar Medical Suppliers is a newly established company based in Kathmandu, Nepal, dedicated to delivering premium quality medical equipment and supplies to healthcare facilities across the nation.",
+    image: "/image/durbar/durbar.png",
+    technologies: ["React", "Tailwind CSS", "MongoDB", "Node.js"],
+    features: ["Medical Equipment Sales", "Quality Products", "Fast Delivery"],
+    liveUrl: "#",
+    githubUrl: "https://github.com/rajibbikram/DurbarMediSuppliers-Pvt.Ltd",
+    category: "Full Stack",
+    status: "completed"
   }
 ];
 

@@ -147,15 +147,21 @@ export default function RootLayout({ children }) {
       <head>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(jsonLd),
+          }}
         />
       </head>
-      <body className="antialiased bg-black text-white">
-        {/* Background UI */}
+
+      <body
+        suppressHydrationWarning
+        className="antialiased bg-black text-white"
+      >
         <Background />
 
-        {/* Main Content */}
-        <main className="relative z-10">{children}</main>
+        <main className="relative z-10">
+          {children}
+        </main>
       </body>
     </html>
   );

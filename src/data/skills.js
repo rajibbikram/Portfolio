@@ -18,10 +18,8 @@ export const skillsData = {
       skills: [
         { name: "Node.js", level: 85, icon: "NodejsIcon" },
         { name: "Express.js", level: 80, icon: "ServerIcon" },
-        { name: "Python", level: 75, icon: "PythonIcon" },
         { name: "MongoDB", level: 80, icon: "DatabaseIcon" },
-        { name: "PostgreSQL", level: 75, icon: "DatabaseIcon" },
-        { name: "REST APIs", level: 90, icon: "ApiIcon" }
+        { name: "PostgreSQL", level: 75, icon: "DatabaseIcon" }
       ]
     },
     {
@@ -29,8 +27,6 @@ export const skillsData = {
       icon: "Tool",
       skills: [
         { name: "Git", level: 90, icon: "GitIcon" },
-        { name: "Docker", level: 70, icon: "DockerIcon" },
-        { name: "AWS", level: 75, icon: "CloudIcon" },
         { name: "Figma", level: 80, icon: "FigmaIcon" },
         { name: "VS Code", level: 95, icon: "CodeIcon" },
         { name: "npm/yarn", level: 85, icon: "PackageIcon" }
@@ -38,7 +34,7 @@ export const skillsData = {
     }
   ],
   techStack: [
-    "React", "Next.js", "TypeScript", "Tailwind CSS", "Node.js", 
-    "Express.js", "MongoDB", "PostgreSQL", "Git", "Docker", "AWS"
+    "React", "Next.js", "Tailwind CSS", "Node.js", 
+    "Express.js", "MongoDB", "PostgreSQL", "Git"
   ]
 };

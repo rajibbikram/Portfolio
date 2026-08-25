@@ -8,14 +8,8 @@ export const socialsData = [
   {
     name: "LinkedIn",
     icon: "Linkedin",
-    url: "https://linkedin.com/in/rajibbikram",
+    url: "https://www.linkedin.com/in/rajib-bikram-shah/",
     color: "hover:text-blue-400"
-  },
-  {
-    name: "Twitter",
-    icon: "Twitter",
-    url: "https://twitter.com/rajibbikram",
-    color: "hover:text-sky-400"
   },
   {
     name: "Email",
@@ -26,7 +20,7 @@ export const socialsData = [
   {
     name: "Instagram",
     icon: "Instagram",
-    url: "https://instagram.com/rajibbikram",
+    url: "https://www.instagram.com/rajib.sth",
     color: "hover:text-pink-400"
   }
 ];

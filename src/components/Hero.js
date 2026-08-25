@@ -131,7 +131,6 @@ const Hero = () => {
             animate={{ y: [0, 10, 0] }}
             transition={{ repeat: Infinity, duration: 1.5 }}
           >
-            <FaArrowRight />
           </motion.div>
         </motion.div>
       </div>

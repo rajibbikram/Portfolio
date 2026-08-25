@@ -77,7 +77,7 @@ export default function Footer() {
           {/* Copyright */}
           <div className="footer-bottom">
             <p>© {year} {personalData.name}. All rights reserved.</p>
-            <small>Built with Next.js, Tailwind CSS & Framer Motion</small>
+            
           </div>
         </div>
       </footer>
