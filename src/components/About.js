@@ -32,7 +32,7 @@ const About = () => {
   };
 
   const stats = [
-    { label: "Years Experience", value: "3+", icon: <FaBriefcase /> },
+    { label: "Years Experience", value: "N/N", icon: <FaBriefcase /> },
     { label: "Projects Completed", value: "15+", icon: <FaCode /> },
     { label: "Technologies", value: "20+", icon: <FaToolbox /> },
     { label: "Happy Clients", value: "10+", icon: <FaDatabase /> },
